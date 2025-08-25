@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Directory - SkillSwap</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script defer>
+    function renderSkills() {
+      const container = document.getElementById("skills-container");
+      container.innerHTML = skills.map(user => `
+        <div class="card">
+          <h3>${user.name}</h3>
+          <p><strong>Can Teach:</strong> ${user.teach}</p>
+          <p><strong>Wants to Learn:</strong> ${user.learn}</p>
+          <a href="profile.html?user=${user.id}" class="btn">View Profile</a>
+        </div>
+      `).join("");
+    }
+    document.addEventListener("DOMContentLoaded", renderSkills);
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Available Skills</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="skills.html">Skills</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="skills-container" class="grid"></div>
+  </main>
+</body>
+</html>
